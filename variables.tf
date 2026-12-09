@@ -273,7 +273,7 @@ EOT
         v.segment_actions == null || alltrue([for item in v.segment_actions : (item.destinations == null || (alltrue([for x in item.destinations : (contains(["blackhole"], x)) || (can(regex("^attachment-[0-9a-f]{17}$", x)))])))])
       )
     ])
-    error_message = "any of: must be one of: blackhole; must be a list of valid attachment ids or a list with only the word \"blackhole\"."
+    error_message = "any of: must be one of: \"blackhole\"; must be a list of valid attachment ids or a list with only the word \"blackhole\"."
   }
   validation {
     condition = alltrue([
@@ -289,7 +289,7 @@ EOT
         v.attachment_policies == null || alltrue([for item in v.attachment_policies : (item.condition_logic == null || (contains(["and", "or"], item.condition_logic)))])
       )
     ])
-    error_message = "must be one of: and, or"
+    error_message = "must be one of: \"and\", \"or\""
   }
   validation {
     condition = alltrue([
@@ -297,7 +297,7 @@ EOT
         v.attachment_policies == null || alltrue([for item in v.attachment_policies : (alltrue([for item in item.conditions : (item.operator == null || (contains(["equals", "not-equals", "contains", "begins-with"], item.operator)))]))])
       )
     ])
-    error_message = "must be one of: equals, not-equals, contains, begins-with"
+    error_message = "must be one of: \"equals\", \"not-equals\", \"contains\", \"begins-with\""
   }
   validation {
     condition = alltrue([
@@ -321,7 +321,7 @@ EOT
         v.routing_policies == null || alltrue([for item in v.routing_policies : (contains(["inbound", "outbound"], item.routing_policy_direction))])
       )
     ])
-    error_message = "must be one of: inbound, outbound"
+    error_message = "must be one of: \"inbound\", \"outbound\""
   }
   validation {
     condition = alltrue([
@@ -345,7 +345,7 @@ EOT
         v.routing_policies == null || alltrue([for item in v.routing_policies : (alltrue([for item in item.routing_policy_rules : (item.rule_definition.condition_logic == null || (contains(["and", "or"], item.rule_definition.condition_logic)))]))])
       )
     ])
-    error_message = "must be one of: and, or"
+    error_message = "must be one of: \"and\", \"or\""
   }
   # Note: 18 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
